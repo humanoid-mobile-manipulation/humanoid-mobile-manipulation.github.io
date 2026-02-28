@@ -3,6 +3,13 @@ body {
 }
 
 
+.footer {
+  background: #2c3e50;
+  color: #ecf0f1;
+  padding: 1rem 0;
+  text-align: center;
+}
+
 .footer .icon-link {
   font-size: 25px;
   color: #000;
@@ -187,4 +194,37 @@ body {
   .carousel-title-container .publication-title.title.is-1{
     font-size: clamp(20px, 7vw, 40px) !important;
   }
+}
+
+/* Style for the GitHub button */
+.github-button {
+  background: linear-gradient(135deg, #24292e, #444d56);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(36, 41, 46, 0.15);
+  transition: all 0.3s ease;
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.github-button:hover {
+  background: linear-gradient(135deg, #2f363d, #586069);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(36, 41, 46, 0.25);
+  color: white;
+  text-decoration: none;
+}
+
+.github-button:active {
+  transform: translateY(0);
+}
+
+.github-button i {
+  font-size: 1.2rem;
 }

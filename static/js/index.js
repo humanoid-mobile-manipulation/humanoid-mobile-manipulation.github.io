@@ -1,109 +1,105 @@
-window.HELP_IMPROVE_VIDEOJS = false;
+const previews = [...document.querySelectorAll(".take video")];
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const toggle = document.querySelector("#film-toggle");
+let wantsPlayback = !motion.matches && !navigator.connection?.saveData;
+let filmVisible = false;
 
-var INTERP_BASE = "./static/interpolation/stacked";
-var NUM_INTERP_FRAMES = 240;
-
-var interp_images = [];
-function preloadInterpolationImages() {
-  for (var i = 0; i < NUM_INTERP_FRAMES; i++) {
-    var path = INTERP_BASE + '/' + String(i).padStart(6, '0') + '.jpg';
-    interp_images[i] = new Image();
-    interp_images[i].src = path;
-  }
-}
-
-function setInterpolationImage(i) {
-  var image = interp_images[i];
-  image.ondragstart = function() { return false; };
-  image.oncontextmenu = function() { return false; };
-  $('#interpolation-image-wrapper').empty().append(image);
-}
-
-// Simple carousel implementation
-function initializeCarousel() {
-  const carousel = document.getElementById('background-carousel');
-  const items = carousel.querySelectorAll('.item');
-  let currentIndex = 0;
-  
-  if (items.length === 0) return;
-  
- 
-  const validItems = Array.from(items).filter(item => {
-    const img = item.querySelector('img');
-    return img && img.src;
-  });
-  
-  if (validItems.length === 0) return;
-  
-  function showSlide(index) {
-   
-    validItems.forEach(item => {
-      item.style.display = 'none';
-      item.style.opacity = '0';
-    });
-    
-   
-    if (validItems[index]) {
-      validItems[index].style.display = 'block';
-      
-      setTimeout(() => {
-        validItems[index].style.opacity = '1';
-      }, 10);
+function updatePreviews() {
+  toggle.classList.toggle("paused", !wantsPlayback);
+  toggle.querySelector("span").textContent = wantsPlayback ? "Pause previews" : "Play previews";
+  for (const video of previews) {
+    if (!wantsPlayback || !filmVisible || document.hidden) {
+      video.pause();
+      continue;
     }
-  }
-  
-  function nextSlide() {
-    currentIndex = (currentIndex + 1) % validItems.length;
-    showSlide(currentIndex);
-  }
-  
- 
-  showSlide(0);
-  
- 
-  setInterval(nextSlide, 4000);
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    // Check for click events on the navbar burger icon
-    $(".navbar-burger").click(function() {
-      // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
-      $(".navbar-burger").toggleClass("is-active");
-      $(".navbar-menu").toggleClass("is-active");
-    });
-
-    // Initialize simple carousel
-    initializeCarousel();
-
-    // Initialize other carousels (if any) with bulmaCarousel
-    try {
-      var options = {
-        slidesToScroll: 1,
-        slidesToShow: 3,
-        loop: true,
-        infinite: true,
-        autoplay: false,
-        autoplaySpeed: 3000,
+    if (!video.hasAttribute("src")) video.src = video.dataset.src;
+    video.play().catch(error => {
+      if (error.name === "NotAllowedError" && wantsPlayback) {
+        wantsPlayback = false;
+        updatePreviews();
       }
-      
-      // Initialize other carousels (not the background one)
-      var carousels = bulmaCarousel.attach('.carousel:not(#background-carousel)', options);
-    } catch(e) {
-      console.log('BulmaCarousel not available or error:', e);
-    }
-
-    // Interpolation functionality
-    preloadInterpolationImages();
-
-    $('#interpolation-slider').on('input', function(event) {
-      setInterpolationImage(this.value);
     });
-    setInterpolationImage(0);
-    $('#interpolation-slider').prop('max', NUM_INTERP_FRAMES - 1);
+  }
+}
 
-    try {
-      bulmaSlider.attach();
-    } catch(e) {
-      console.log('BulmaSlider not available or error:', e);
-    }
+toggle.hidden = false;
+toggle.addEventListener("click", () => {
+  wantsPlayback = !wantsPlayback;
+  updatePreviews();
+});
+motion.addEventListener("change", () => {
+  wantsPlayback = !motion.matches && !navigator.connection?.saveData;
+  updatePreviews();
+});
+document.addEventListener("visibilitychange", updatePreviews);
+new IntersectionObserver(([entry]) => {
+  filmVisible = entry.isIntersecting;
+  updatePreviews();
+}).observe(document.querySelector(".takes"));
+updatePreviews();
+
+const experiments = [...document.querySelectorAll(".experiment")];
+const chapterLinks = document.querySelectorAll(".experiment-nav a");
+
+function selectExperiment(id) {
+  const chosen = experiments.find(panel => panel.id === id);
+  if (!chosen) return;
+  for (const panel of experiments) {
+    panel.hidden = panel !== chosen;
+    if (panel.hidden) panel.querySelectorAll("video").forEach(video => video.pause());
+  }
+  for (const link of chapterLinks) {
+    if (link.hash === "#" + id) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+selectExperiment(experiments.some(panel => "#" + panel.id === location.hash) ? location.hash.slice(1) : "sps");
+document.addEventListener("click", event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) selectExperiment(link.hash.slice(1));
+});
+window.addEventListener("hashchange", () => {
+  const panel = experiments.find(panel => "#" + panel.id === location.hash);
+  if (panel?.hidden) {
+    selectExperiment(panel.id);
+    panel.scrollIntoView();
+  }
+});
+
+const factoryFilm = document.querySelector("#factory-film");
+document.querySelectorAll(".cues a").forEach(link => {
+  link.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    factoryFilm.currentTime = Number(link.dataset.time);
+    factoryFilm.play().catch(() => factoryFilm.focus());
+  });
+});
+const citation = document.querySelector("#bibtex");
+const copyButton = document.querySelector("#copy-bib");
+const copyLabel = copyButton.querySelector("span");
+const status = document.querySelector("#copy-status");
+let feedbackTimer;
+
+copyButton.hidden = false;
+copyButton.addEventListener("click", async () => {
+  clearTimeout(feedbackTimer);
+  try {
+    await navigator.clipboard.writeText(citation.textContent);
+    copyLabel.textContent = "Copied";
+    status.textContent = "BibTeX copied to clipboard.";
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(citation);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copyLabel.textContent = "Press Ctrl/Cmd+C";
+    status.textContent = "Citation selected. Use your device’s copy command.";
+  }
+  feedbackTimer = setTimeout(() => {
+    copyLabel.textContent = "Copy";
+    status.textContent = "";
+  }, 3500);
 });

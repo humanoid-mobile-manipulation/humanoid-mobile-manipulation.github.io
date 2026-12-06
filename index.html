@@ -1,424 +1,331 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="description"
-    content="Deformable Neural Radiance Fields creates free-viewpoint portraits (nerfies) from casually captured videos.">
-  <meta name="keywords" content="Nerfies, D-NeRF, NeRF">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Towards Deployable Humanoid Mobile Manipulation in Industrial Manufacturing: System Integration and
-    Part-Sorting Validation</title>
-
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-
-    gtag('js', new Date());
-
-    gtag('config', 'G-PYVRSFMDRL');
-  </script>
-
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="icon" href="./static/images/favicon.svg">
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
+  <title>Toward Deployable Humanoid Mobile Manipulation in Industrial Manufacturing: System Integration and Part-Sorting Validation</title>
+  <meta name="description" content="A humanoid mobile manipulation system for industrial part sorting, with workstation experiments, factory footage, and code for navigation, perception, and manipulation.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Toward Deployable Humanoid Mobile Manipulation in Industrial Manufacturing: System Integration and Part-Sorting Validation">
+  <meta property="og:description" content="A humanoid mobile manipulation system for industrial part sorting, with workstation experiments, factory footage, and code for navigation, perception, and manipulation.">
+  <meta property="og:url" content="https://humanoid-mobile-manipulation.github.io/">
+  <meta property="og:image" content="https://humanoid-mobile-manipulation.github.io/static/images/posters/preview-sps.webp">
+  <link rel="canonical" href="https://humanoid-mobile-manipulation.github.io/">
+  <meta name="citation_title" content="Toward Deployable Humanoid Mobile Manipulation in Industrial Manufacturing: System Integration and Part-Sorting Validation">
+  <meta name="citation_author" content="Jie Ren">
+  <meta name="citation_author" content="Jiayang Wu">
+  <meta name="citation_author" content="Longchang Yu">
+  <meta name="citation_author" content="Yue Wang">
+  <meta name="citation_author" content="Zhou Yang">
+  <meta name="citation_author" content="Zhihao Yu">
+  <meta name="citation_author" content="Fengwei Sheng">
+  <meta name="citation_author" content="Fangtao Liu">
+  <meta name="citation_author" content="Hongshuai Liu">
+  <meta name="citation_author" content="Kefu Zhu">
+  <meta name="citation_author" content="Lei Wang">
+  <meta name="citation_author" content="Guangyuan Xu">
+  <meta name="citation_author" content="Zhicheng He">
+  <meta name="citation_author" content="Qiang Wang">
+  <meta name="citation_author" content="Yao Su">
+  <meta name="citation_journal_title" content="IEEE Transactions on Automation Science and Engineering">
+  <meta name="citation_publication_date" content="2026/09/24">
+  <meta name="citation_volume" content="23">
+  <meta name="citation_firstpage" content="17735">
+  <meta name="citation_lastpage" content="17752">
+  <meta name="citation_doi" content="10.1109/TASE.2026.3737292">
+  <link rel="icon" href="static/images/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="static/fonts/instrument-serif-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/css/index.css">
+  <script src="static/js/index.js" defer></script>
 </head>
-
-<body>
-
-  <section class="top-background-carousel">
-    <div id="background-carousel" class="carousel">
-      <div class="item">
-        <img src="./static/images/1.png" alt="Background image 1">
-      </div>
-      <div class="item">
-        <img src="./static/images/2.png" alt="Background image 2">
-      </div>
-      <div class="item">
-        <img src="./static/images/3.png" alt="Background image 3">
-      </div>
-      <div class="item">
-        <img src="./static/images/4.png" alt="Background image 3">
-      </div>
-      <div class="item">
-        <img src="./static/images/5.png" alt="Background image 3">
-      </div>
-      <div class="item">
-        <img src="./static/images/6.png" alt="Background image 3">
-      </div>
-      <div class="item">
-        <img src="./static/images/7.png" alt="Background image 3">
-      </div>
-      <div class="item">
-        <img src="./static/images/8.png" alt="Background image 3">
-      </div>
-      <div class="item">
-        <img src="./static/images/9.png" alt="Background image 3">
-      </div>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7.5 7-5 5 5 5m9-10 5 5-5 5m-3-13-3 16"/></symbol>
+    <symbol id="i-cite" viewBox="0 0 24 24"><path d="M3 17h7v-7H6a5 5 0 0 1 4-4 M14 17h7v-7h-4a5 5 0 0 1 4-4"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V4H4v13h4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  </svg>
+  <header class="site-header">
+    <div class="wide masthead">
+      <a class="wordmark" href="#top"><img src="static/images/mark.svg" alt="" width="28" height="28"><b>Humanoid Mobile Manipulation</b></a>
+      <nav aria-label="Project sections"><a href="#experiments">Experiments</a><a href="#system">System</a><a href="#citation">Citation</a></nav>
     </div>
-    <div class="carousel-title-container">
-      <h1 class="title is-1 publication-title">Towards Deployable Humanoid Mobile Manipulation in Industrial
-        Manufacturing: System Integration and Part-Sorting Validation</h1>
-    </div>
-  </section>
-
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
-          </div>
+  </header>
+  <main id="main">
+    <section class="opening" aria-labelledby="paper-title">
+      <div class="title-block">
+        <p class="venue"><span>IEEE TASE</span><i aria-hidden="true"></i><time datetime="2026-09-24">24 September 2026</time><i aria-hidden="true"></i><a href="#authors">Jie Ren et al.</a></p>
+        <h1 id="paper-title"><span class="title-prefix">Toward Deployable </span><span class="title-main">Humanoid Mobile Manipulation </span><em>in Industrial Manufacturing</em><span class="sr-only">: </span><span class="subtitle">System Integration and Part-Sorting Validation</span></h1>
+        <div class="actions">
+          <a class="button primary" href="https://doi.org/10.1109/TASE.2026.3737292"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paper"></use></svg>Read paper<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg></a>
+          <a class="button" href="https://github.com/humanoid-mobile-manipulation/humanoid-mobile-manipulation"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-code"></use></svg>Code</a>
+          <a class="button" href="#citation"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cite"></use></svg>BibTeX</a>
         </div>
       </div>
-    </div>
-    </div>
-  </section>
-
-  <section class="hero teaser">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column is-four-fifths">
-          <div class="has-text-centered" style="margin-top: 1rem; margin-bottom: 2rem;">
-            <a href="https://github.com/humanoid-mobile-manipulation/humanoid-mobile-manipulation" class="github-button" target="_blank">
-              <i class="fab fa-github"></i> Code
-            </a>
-          </div>
+      <div class="wide film" aria-label="Side-by-side workstation demonstrations">
+        <div class="takes">
+          <figure class="take">
+            <video muted playsinline loop preload="none" data-src="static/videos/preview-sps.mp4" poster="static/images/posters/preview-sps.webp" aria-label="Close-up of the SPS robot reaching into a bin at the pick workstation."></video>
+            <figcaption><a href="#sps"><span class="take-type">Set Parts Supply</span><span>Picking from a bin</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></figcaption>
+          </figure>
+          <figure class="take">
+            <video muted playsinline loop preload="none" data-src="static/videos/preview-smt.mp4" poster="static/images/posters/preview-smt.webp" aria-label="Wide view of the SMT robot reaching up to the reel rack."></video>
+            <figcaption><a href="#smt"><span class="take-type">Surface Mount Technology</span><span>Retrieving a reel</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></a></figcaption>
+          </figure>
+        </div>
+        <div class="film-caption">
+          <p>Pick workstation views · 9-second excerpts</p>
+          <button id="film-toggle" type="button" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pause"></use></svg><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg><span>Pause previews</span></button>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="hero teaser">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered">
-        <div class="column is-four-fifths">
-          <div class="has-text-centered">
-            <h2 class="title is-3" style="margin-bottom: 1.5rem;">Workflow Overview</h2>
-            <div class="has-text-justified" style="margin-bottom: 1.5rem;">
-              <p style="font-size: 1.2rem; color: #666; line-height: 1.6;">
-                Workflow overview of two part-sorting tasks performed by humanoid robot. The robot first navigates to
-                pick workstations to grasp the target part, then transports it to place workstations
-                for sorting. This demonstrates the complete mobile manipulation pipeline from navigation and perception
-                to grasping and task execution.
-              </p>
-            </div>
-            <div class="workflow-image-container"
-              style="box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-radius: 8px; overflow: hidden;">
-              <img src="./static/images/workflow.png" class="interpolation-image" alt="Workflow diagram"
-                style="max-width: 100%; height: auto; display: block;" />
-            </div>
-          </div>
-        </div>
+    <section class="wrap byline" aria-labelledby="authors">
+      <h2 class="label" id="authors">Authors</h2>
+      <div><p class="author-list"><span>Jie Ren</span>, <span>Jiayang Wu</span>, <span>Longchang Yu</span>, <span>Yue Wang</span>, <span>Zhou Yang</span>, <span>Zhihao Yu</span>, <span>Fengwei Sheng</span>, <span>Fangtao Liu</span>, <span>Hongshuai Liu</span>, <span>Kefu Zhu</span>, <span>Lei Wang</span>, <span>Guangyuan Xu</span>, <span>Zhicheng He</span>, <span>Qiang Wang</span>, <span>Yao Su</span></p>
+        <p class="publication-line"><i>IEEE Transactions on Automation Science and Engineering</i> · Vol. 23, pp. 17735–17752</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-
-  <section class="section" style="padding: 3rem 1.5rem;">
-    <div class="container is-max-desktop">
-      <!-- Abstract. -->
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3" style="margin-bottom: 2rem;">Abstract</h2>
-          <div class="content has-text-justified"
-            style="background-color: #f8f9fa; padding: 2rem; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-            <p style="margin-bottom: 1.5rem; font-size: 1.2rem; line-height: 1.7;">
-              In this paper, we present a mobile manipulation
-              system for humanoid robots to solve practical industrial part-sorting tasks, in which the robot needs to
-              pick up an industrial
-              part from one workstation and transport it to another. Several
-              functional modules are included in the system.
-            </p>
-            <p style="margin-bottom: 1.5rem; font-size: 1.2rem; line-height: 1.7;">
-              The lower-body control module comprises locomotion and navigation, where the
-              Model Predictive Control (MPC) is used together
-              with the Whole-Body Controller (WBC) to maintain dynamic balance during walk-
-              ing, while a navigation model simultaneously localizes the real-
-              time pose of the robot and outputs the desired walking control
-              signals to ensure that the humanoid robot moves accurately be-
-              tween different workstations. In terms of humanoid upper-body manipulation
-              we first propose a visual perception model capable of segmenting, selecting, and localizing the target
-              part from a set of candidates in the environment; an arm trajectory planning model is then employed to
-              execute the manipulation. Our system incorporates different types of visual perception
-              (learning-based and Augmented Reality (AR)-tag-based) and arm trajectory
-              planning (closed-loop learning-based and open-loop MPC-based) methods to enable our
-              system to work in a wider range of industrial part-sorting settings.
-            </p>
-            <p style="font-size: 1.2rem; line-height: 1.7;">
-              Our system is evaluated on two
-              practical industrial part-sorting tasks, e.g. Set Parts Supply (SPS)
-              and Surface Mount Technology (SMT), demonstrating satisfac-
-              tory performance, flexibility, and generalizability, with strong
-              potential for deployment in real industrial settings
-            </p>
-          </div>
+    <section id="factory" class="factory-section">
+      <div class="wrap factory-layout">
+        <div class="factory-story">
+          <p class="kicker">Factory recording</p>
+          <h2>On the <em>factory floor</em></h2>
+          <p>Three humanoid robots sort reels in a shared workspace. This continuous recording follows them between the storage racks and collection bins.</p>
+          <ul class="cues" aria-label="Jump to a moment in the factory recording">
+            <li><a href="static/videos/SMTF.mp4#t=28" data-time="28"><time>00:28</time><span>Carrying a reel from the rack</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg></a></li>
+            <li><a href="static/videos/SMTF.mp4#t=47" data-time="47"><time>00:47</time><span>Two robots sharing the aisle</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg></a></li>
+            <li><a href="static/videos/SMTF.mp4#t=540" data-time="540"><time>09:00</time><span>Placing a reel in the bin</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play"></use></svg></a></li>
+          </ul>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding: 4rem 1.5rem;">
-    <div class="container is-fullhd">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-10">
-          <h2 class="title is-3" style="margin-bottom: 2rem;">Overall Architecture</h2>
-          <div class="has-text-justified" style="margin-bottom: 2rem;">
-            <p style="font-size: 1.2rem; color: #666; line-height: 2;">
-              Detailed architecture of our humanoid mobile manipulation system. The purple area illustrates the
-              hardware configuration, including
-              the on-board and external hardware, as well as the parts used in our experiments. The light blue area
-              illustrates our functional modules: the
-              locomotion and navigation modules jointly enable the robot to reach the desired work pose while
-              maintaining balance; the visual perception
-              module selects the optimal grasp target and provides its information; and
-              the manipulation module executes the grasping action. The red area illustrates an overview of the
-              execution process for our two tasks.
-            </p>
-          </div>
-          <div class="architecture-image-container"
-            style="box-shadow: 0 8px 16px rgba(0,0,0,0.1); border-radius: 12px; overflow: hidden;">
-            <img src="./static/images/Humanoid Mobile Manipulation System.png" alt="Overall architecture"
-              style="max-width: 100%; height: auto; display: block;">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Manipulation</h2>
-
-      <!-- SPS Section -->
-      <div class="container">
-        <h3 class="title is-4 has-text-centered">SPS (Set Parts Supply)</h3>
-        <div class="columns is-multiline">
-          <div class="column is-half">
-            <h4 class="title is-6 has-text-centered" style="margin-bottom: 1rem; color: #666;">Panoramic View</h4>
-            <video poster="" autoplay controls muted loop playsinline width="100%">
-              <source src="./static/videos/sps1.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="column is-half">
-            <h4 class="title is-6 has-text-centered" style="margin-bottom: 1rem; color: #666;">Pick Workstation View
-            </h4>
-            <video poster="" autoplay controls muted loop playsinline width="100%">
-              <source src="./static/videos/sps2.mp4" type="video/mp4">
-            </video>
-          </div>
-        </div>
-      </div>
-
-      <!-- SMT Section -->
-      <div class="container" style="margin-top: 3rem;">
-        <h3 class="title is-4 has-text-centered">SMT (Surface Mount Technology)</h3>
-        <div class="columns is-multiline">
-          <div class="column is-half">
-            <h4 class="title is-6 has-text-centered" style="margin-bottom: 1rem; color: #666;">Panoramic View</h4>
-            <video poster="" autoplay controls muted loop playsinline width="100%">
-              <source src="./static/videos/smt1.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="column is-half">
-            <h4 class="title is-6 has-text-centered" style="margin-bottom: 1rem; color: #666;">Pick Workstation View
-            </h4>
-            <video poster="" autoplay controls muted loop playsinline width="100%">
-              <source src="./static/videos/smt2.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="column is-half">
-            <h4 class="title is-6 has-text-centered" style="margin-bottom: 1rem; color: #666;">Place Workstation View
-            </h4>
-            <video poster="" autoplay controls muted loop playsinline width="100%">
-              <source src="./static/videos/smt3.mp4" type="video/mp4">
-            </video>
-          </div>
-          <div class="column is-half">
-            <h4 class="title is-6 has-text-centered" style="margin-bottom: 1rem; color: #666;">Tracking View</h4>
-            <video poster="" autoplay controls muted loop playsinline width="100%">
-              <source src="./static/videos/smt4.mp4" type="video/mp4">
-            </video>
-          </div>
-        </div>
-      </div>
-    </div>
-    <div style="margin-top: 2rem;">
-      <h3 class="title is-4 has-text-centered">SMT In Real Factory</h3>
-      <div class="columns is-centered">
-        <div class="column is-half">
-          <div class="has-text-justified" style="margin-bottom: 1.5rem;">
-            <p style="font-size: 1.2rem; color: #666; line-height: 1.6;">
-              This video demonstrates our humanoid robots operating in a real industrial factory
-              environment.
-              The footage shows three robots working simultaneously in the same workspace, performing
-              SMT part-sorting tasks. This long-take video showcases the system's
-              reliability and scalability in practical manufacturing scenarios, highlighting the potential for
-              multi-humanoid robots deployment in industrial settings.
-            </p>
-          </div>
-          <video poster="" autoplay controls muted loop playsinline width="100%">
-            <source src="./static/videos/SMTF.mp4" type="video/mp4">
+        <figure class="factory-player">
+          <video id="factory-film" controls playsinline muted preload="none" poster="static/images/posters/SMTF.webp" aria-label="Full factory recording of three humanoids sorting reels">
+            <source src="static/videos/SMTF.mp4" type="video/mp4">
+            <a href="static/videos/SMTF.mp4">Download factory recording</a>
           </video>
-        </div>
+          <figcaption><span>SMT · Factory deployment</span><span>13:41</span></figcaption>
+        </figure>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Navigation</h2>
-      <div class="has-text-justified" style="margin-bottom: 2rem;">
-        <p style="font-size: 1.2rem; color: #666; line-height: 1.6;">
-          These videos demonstrate the navigation precision of our humanoid robot system.
-          The footage showcases the robot's ability to accurately reach both pick workstations
-          and place workstations with high positioning accuracy, which is crucial for successful
-          manipulation tasks in industrial environments.
-        </p>
+    <section id="experiments" class="section wrap experiments" aria-labelledby="experiments-title">
+      <div class="section-heading"><h2 id="experiments-title">Explore the <em>experiments</em></h2><p>Compare workstation views, inspect the final steps of a navigation trial, or watch a simulated handoff.</p></div>
+      <nav class="experiment-nav" aria-label="Choose an experiment">
+        <a href="#sps">Set Parts Supply</a><a href="#smt">Surface Mount Technology</a><a href="#navigation">Navigation</a><a href="#obstacles">Obstacle halt</a><a href="#simulation">Simulation</a>
+      </nav>
+      <div class="experiment-panels">
+        <section class="experiment" id="sps" aria-labelledby="title-sps">
+          <div class="panel-head"><h3 id="title-sps">Set Parts Supply (SPS)</h3><p>The robot selects a part from a bin, grasps it, and carries it to the place workstation.</p></div>
+          <div class="clip-grid">
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/sps1.webp" aria-label="Panoramic view">
+                <source src="static/videos/sps1.mp4" type="video/mp4">
+                <a href="static/videos/sps1.mp4">Download video</a>
+              </video>
+              <figcaption>Panoramic view</figcaption>
+            </figure>
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/sps2.webp" aria-label="Pick workstation">
+                <source src="static/videos/sps2.mp4" type="video/mp4">
+                <a href="static/videos/sps2.mp4">Download video</a>
+              </video>
+              <figcaption>Pick workstation</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="experiment" id="smt" aria-labelledby="title-smt">
+          <div class="panel-head"><h3 id="title-smt">Surface Mount Technology (SMT)</h3><p>Follow the robot as it picks a reel from a rack and transports it to the place workstation.</p></div>
+          <div class="clip-grid">
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/smt1.webp" aria-label="Panoramic view">
+                <source src="static/videos/smt1.mp4" type="video/mp4">
+                <a href="static/videos/smt1.mp4">Download video</a>
+              </video>
+              <figcaption>Panoramic view</figcaption>
+            </figure>
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/smt2.webp" aria-label="Pick workstation">
+                <source src="static/videos/smt2.mp4" type="video/mp4">
+                <a href="static/videos/smt2.mp4">Download video</a>
+              </video>
+              <figcaption>Pick workstation</figcaption>
+            </figure>
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/smt3.webp" aria-label="Place workstation">
+                <source src="static/videos/smt3.mp4" type="video/mp4">
+                <a href="static/videos/smt3.mp4">Download video</a>
+              </video>
+              <figcaption>Place workstation</figcaption>
+            </figure>
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/smt4.webp" aria-label="Tracking view">
+                <source src="static/videos/smt4.mp4" type="video/mp4">
+                <a href="static/videos/smt4.mp4">Download video</a>
+              </video>
+              <figcaption>Tracking view</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="experiment" id="navigation" aria-labelledby="title-navigation">
+          <div class="panel-head"><h3 id="title-navigation">Workstation navigation</h3><p>Close-up views of the robot’s feet show its final positioning at the workstations.</p></div>
+          <div class="clip-grid">
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/n.webp" aria-label="Workstation approach · View 1">
+                <source src="static/videos/n.mp4" type="video/mp4">
+                <a href="static/videos/n.mp4">Download video</a>
+              </video>
+              <figcaption>Workstation approach · View 1</figcaption>
+            </figure>
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/n1.webp" aria-label="Workstation approach · View 2">
+                <source src="static/videos/n1.mp4" type="video/mp4">
+                <a href="static/videos/n1.mp4">Download video</a>
+              </video>
+              <figcaption>Workstation approach · View 2</figcaption>
+            </figure>
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/n2.webp" aria-label="Workstation approach · View 3">
+                <source src="static/videos/n2.mp4" type="video/mp4">
+                <a href="static/videos/n2.mp4">Download video</a>
+              </video>
+              <figcaption>Workstation approach · View 3</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="experiment" id="obstacles" aria-labelledby="title-obstacles">
+          <div class="panel-head"><h3 id="title-obstacles">Dynamic obstacle halt</h3><p>The robot stops before contact during forward and backward motion, then resumes when the path clears.</p></div>
+          <div class="clip-grid">
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/o.webp" aria-label="Human obstacle · Backward motion">
+                <source src="static/videos/o.mp4" type="video/mp4">
+                <a href="static/videos/o.mp4">Download video</a>
+              </video>
+              <figcaption>Human obstacle · Backward motion</figcaption>
+            </figure>
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/o2.webp" aria-label="Human obstacle · Forward motion">
+                <source src="static/videos/o2.mp4" type="video/mp4">
+                <a href="static/videos/o2.mp4">Download video</a>
+              </video>
+              <figcaption>Human obstacle · Forward motion</figcaption>
+            </figure>
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/o4.webp" aria-label="Human obstacle during operation">
+                <source src="static/videos/o4.mp4" type="video/mp4">
+                <a href="static/videos/o4.mp4">Download video</a>
+              </video>
+              <figcaption>Human obstacle during operation</figcaption>
+            </figure>
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/o3.webp" aria-label="Moving obstacle during operation">
+                <source src="static/videos/o3.mp4" type="video/mp4">
+                <a href="static/videos/o3.mp4">Download video</a>
+              </video>
+              <figcaption>Moving obstacle during operation</figcaption>
+            </figure>
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/o5.webp" aria-label="Static obstacle during operation">
+                <source src="static/videos/o5.mp4" type="video/mp4">
+                <a href="static/videos/o5.mp4">Download video</a>
+              </video>
+              <figcaption>Static obstacle during operation</figcaption>
+            </figure>
+          </div>
+        </section>
+        <section class="experiment" id="simulation" aria-labelledby="title-simulation">
+          <div class="panel-head"><h3 id="title-simulation">MuJoCo simulation</h3><p>In Task 1, the left hand picks a part from a moving conveyor and the right hand transfers it across the table. In Task 2, the right hand picks from a front-facing conveyor and the left hand transfers the part from a raised block. Lighting, colors, and object and target positions vary across trials.</p></div>
+          <div class="clip-grid">
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/sim1.webp" aria-label="Task 1 · Side conveyor">
+                <source src="static/videos/sim1.mp4" type="video/mp4">
+                <a href="static/videos/sim1.mp4">Download video</a>
+              </video>
+              <figcaption>Task 1 · Side conveyor</figcaption>
+            </figure>
+            <figure class="clip">
+              <video controls playsinline muted loop preload="none" poster="static/images/posters/sim2.webp" aria-label="Task 2 · Front conveyor">
+                <source src="static/videos/sim2.mp4" type="video/mp4">
+                <a href="static/videos/sim2.mp4">Download video</a>
+              </video>
+              <figcaption>Task 2 · Front conveyor</figcaption>
+            </figure>
+          </div>
+        </section>
       </div>
-      <div class="columns is-multiline">
-        <div class="column is-one-third">
-          <video poster="./static/images/n.png" id="steve" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/n.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column is-one-third">
-          <video poster="./static/images/n1.png" id="chair-tp" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/n1.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column is-one-third">
-          <video poster="./static/images/n2.png" id="shiba" autoplay controls muted loop playsinline height="100%">
-            <source src="./static/videos/n2.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Dynamic Obstacle Halt</h2>
-      <div class="has-text-justified" style="margin-bottom: 1.5rem;">
-        <p style="font-size: 1.2rem; color: #666; line-height: 1.6;">
-          These videos demonstrate the obstacle halt functionality of our proposed navigation module.
-          The
-          results show that the robot can accurately stop before contacting an obstacle, whether moving forward or
-          backward, and resume motion once the obstacle is removed.
-        </p>
-      </div>
-      <div class="columns is-multiline is-centered">
-        <div class="column is-5">
-          <h4 class="title is-6 has-text-centered" style="margin-bottom: 1rem; color: #666;">Human obstacles moving
-            backward</h4>
-          <video poster="./static/images/o.png" autoplay controls muted loop playsinline width="100%">
-            <source src="./static/videos/o.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column is-5">
-          <h4 class="title is-6 has-text-centered" style="margin-bottom: 1rem; color: #666;">Human obstacles moving
-            forward</h4>
-          <video poster="./static/images/o2.png" autoplay controls muted loop playsinline width="100%">
-            <source src="./static/videos/o2.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
-      <div class="columns is-multiline is-centered" style="margin-top: 1rem;">
-        <div class="column is-one-third">
-          <h4 class="title is-6 has-text-centered" style="margin-bottom: 1rem; color: #666;">Human obstacles during
-            operation</h4>
-          <video poster="./static/images/o4.png" autoplay controls muted loop playsinline width="100%">
-            <source src="./static/videos/o4.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column is-one-third">
-          <h4 class="title is-6 has-text-centered" style="margin-bottom: 1rem; color: #666;">Dynamic obstacles during
-            operation</h4>
-          <video poster="./static/images/o3.png" autoplay controls muted loop playsinline width="100%">
-            <source src="./static/videos/o3.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column is-one-third">
-          <h4 class="title is-6 has-text-centered" style="margin-bottom: 1rem; color: #666;">Static obstacles during
-            operation</h4>
-          <video poster="./static/images/o5.png" autoplay controls muted loop playsinline width="100%">
-            <source src="./static/videos/o5.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Task in Mujoco Simulator</h2>
-      <div class="has-text-justified" style="margin-bottom: 1.5rem;">
-        <p style="font-size: 1.2rem; color: #666; line-height: 1.6;">
-          These two videos show two tasks designed in the Mujoco simulator to replicate the pick and place dynamics of a
-          real-world part sorting operations. Task 1: The robot first uses its left arm to grasp a part
-          from the left-side moving conveyor and places it at a position on the tabletop. Then, it switches to the right
-          hand to
-          re-grasp the part and place it at another target position on the right. Task 2:The robot
-          first uses its right arm to grasp a part from the front-facing conveyor and place it onto a raised block on
-          the tabletop. It
-          then switches to the left arm to transfer the part from the block to the final target position. Among them,
-          the ambient light intensity, color, object color, position on the conveyor belt, position and color of two
-          areas will be random within a certain range.
-        </p>
-      </div>
-      <div class="columns is-multiline is-centered">
-        <div class="column is-half">
-          <h4 class="title is-6 has-text-centered" style="margin-bottom: 1rem; color: #666;"> Task 1</h4>
-          <video poster="" autoplay controls muted loop playsinline width="100%">
-            <source src="./static/videos/sim1.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="column is-half">
-          <h4 class="title is-6 has-text-centered" style="margin-bottom: 1rem; color: #666;"> Task 2</h4>
-          <video poster="" autoplay controls muted loop playsinline width="100%">
-            <source src="./static/videos/sim2.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="content has-text-centered">
-        <a class="icon-link" href="https://github.com/" class="external-link" disabled>
-          <i class="fab fa-github"></i>
+    <section id="overview" class="research-section" aria-labelledby="overview-title">
+      <div class="wrap overview-layout">
+        <div class="overview-copy"><h2 id="overview-title">Research overview</h2>
+        <p>We present a mobile manipulation system for humanoid robots to solve practical industrial part-sorting tasks, in which the robot needs to pick up an industrial part from one workstation and transport it to another.</p>
+        <p>The lower-body control module combines model predictive control (MPC) and whole-body control (WBC) to maintain dynamic balance while walking. A navigation module tracks the robot’s pose and guides it between workstations.</p>
+        <p>For upper-body manipulation, a visual perception model segments, selects, and localizes a target part. The system supports learning-based and augmented reality (AR) tag-based perception, alongside closed-loop learning-based and model-based arm trajectory planning.</p>
+        <p>We evaluate the system on two industrial part-sorting tasks, Set Parts Supply (SPS) and Surface Mount Technology (SMT). The experiments demonstrate how the same mobile platform can handle both loose parts in bins and reels stored on racks.</p></div>
+        <figure class="paper-figure">
+        <a class="figure-link" href="static/images/workflow.png" aria-label="Open the full-resolution workflow figure">
+          <img src="static/images/workflow.webp" alt="Composite photographs tracing the robot’s pick-to-place sequence for SPS bin parts and SMT reels." width="1100" height="1004" loading="lazy">
         </a>
+        <figcaption><div><b>Workflow overview</b><p>The pick and place workstations for both tasks.</p></div><a class="expand" href="static/images/workflow.png" aria-label="Open full-resolution workflow"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg></a></figcaption>
+      </figure>
       </div>
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content has-text-centered">
-            <p>
-              This website was built off of <a href="https://github.com/nerfies/nerfies.github.io">nerfies</a> source
-              code
-            </p>
-          </div>
+    </section>
+
+    <section id="system" class="wrap section system" aria-labelledby="system-title">
+      <div class="section-heading"><h2 id="system-title">Inside the <em>system</em></h2><p>Locomotion and navigation bring the robot into position. Visual perception selects the target part, and arm trajectory planning guides the grasp.</p></div>
+      <figure class="paper-figure wide-figure">
+          <a class="figure-link" href="static/images/Humanoid%20Mobile%20Manipulation%20System.png" aria-label="Open the full-resolution architecture diagram">
+            <img src="static/images/architecture.webp" width="2160" height="1236" alt="System diagram showing the hardware, locomotion, navigation, manipulation and perception modules, and the SPS and SMT task workflows." loading="lazy">
+          </a>
+          <figcaption><div><b>Hardware, functional modules, and task execution</b><p>The diagram maps each component to its role in the two workflows.</p></div><a class="expand" href="static/images/Humanoid%20Mobile%20Manipulation%20System.png" aria-label="Open full-resolution architecture diagram"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg></a></figcaption>
+        </figure>
+      <details class="stills"><summary>Workstation photographs <span>9 stills</span></summary>
+        <div class="still-grid">
+            <figure><a href="static/images/1.png"><img src="static/images/gallery/1.webp" width="1440" height="810" alt="Humanoid reaching for a reel on the SMT storage rack." loading="lazy"></a><figcaption>SMT · Reel selection</figcaption></figure>
+            <figure><a href="static/images/2.png"><img src="static/images/gallery/2.webp" width="1440" height="810" alt="Humanoid standing between the SPS pick and place workstations." loading="lazy"></a><figcaption>SPS · Workstations</figcaption></figure>
+            <figure><a href="static/images/3.png"><img src="static/images/gallery/3.webp" width="1440" height="810" alt="Humanoid beside the reel rack with its arm raised." loading="lazy"></a><figcaption>SMT · Rack approach</figcaption></figure>
+            <figure><a href="static/images/4.png"><img src="static/images/gallery/4.webp" width="1440" height="810" alt="Humanoid reaching into a blue parts bin." loading="lazy"></a><figcaption>SPS · Bin picking</figcaption></figure>
+            <figure><a href="static/images/5.png"><img src="static/images/gallery/5.webp" width="1440" height="810" alt="Humanoid holding a reel in front of the rack." loading="lazy"></a><figcaption>SMT · Reel in hand</figcaption></figure>
+            <figure><a href="static/images/6.png"><img src="static/images/gallery/6.webp" width="1440" height="810" alt="Humanoid walking between the SPS workstations with a part." loading="lazy"></a><figcaption>SPS · Part transport</figcaption></figure>
+            <figure><a href="static/images/7.png"><img src="static/images/gallery/7.webp" width="1440" height="810" alt="Humanoid lowering a reel toward the collection bin." loading="lazy"></a><figcaption>SMT · Reel placement</figcaption></figure>
+            <figure><a href="static/images/8.png"><img src="static/images/gallery/8.webp" width="1440" height="810" alt="Humanoid reaching toward the green bin at the place workstation." loading="lazy"></a><figcaption>SPS · Place workstation</figcaption></figure>
+            <figure><a href="static/images/9.png"><img src="static/images/gallery/9.webp" width="1440" height="810" alt="Side view of the humanoid handling a reel beside the rack." loading="lazy"></a><figcaption>SMT · Reel retrieval</figcaption></figure>
+        </div>
+      </details>
+    </section>
+
+    <section id="citation" class="section citation" aria-labelledby="citation-title">
+      <div class="wrap citation-layout">
+        <div>
+          <h2 id="citation-title">Cite this work</h2>
+          <p>Jie Ren et al.<br><i>IEEE Transactions on Automation Science and Engineering</i><br>Vol. 23, pp. 17735–17752, 2026.</p>
+          <a class="doi" href="https://doi.org/10.1109/TASE.2026.3737292">DOI 10.1109/TASE.2026.3737292<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg></a>
+        </div>
+        <div class="bib-panel">
+          <div class="bib-toolbar"><b>BibTeX</b><div><button type="button" id="copy-bib" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-copy"></use></svg><span>Copy</span></button><a href="static/paper.bib" download="ren2026humanoid.bib"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg>Download .bib</a></div></div>
+          <pre tabindex="0" aria-label="BibTeX citation"><code id="bibtex">@article{ren2026humanoid,
+  author  = {Ren, Jie and Wu, Jiayang and Yu, Longchang and Wang, Yue and
+             Yang, Zhou and Yu, Zhihao and Sheng, Fengwei and Liu, Fangtao and
+             Liu, Hongshuai and Zhu, Kefu and Wang, Lei and Xu, Guangyuan and
+             He, Zhicheng and Wang, Qiang and Su, Yao},
+  title   = {Toward Deployable Humanoid Mobile Manipulation in Industrial Manufacturing: System Integration and Part-Sorting Validation},
+  journal = {IEEE Transactions on Automation Science and Engineering},
+  year    = {2026},
+  volume  = {23},
+  pages   = {17735--17752},
+  doi     = {10.1109/TASE.2026.3737292}
+}</code></pre>
+          <span id="copy-status" role="status" class="sr-only"></span>
         </div>
       </div>
-    </div>
-  </footer>
-
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Website adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a></span><a href="#top">Back to top ↑</a></div></footer>
 </body>
-
 </html>
